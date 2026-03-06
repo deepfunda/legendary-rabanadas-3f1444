@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funda Tamdoğan | Yaşam Koçu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FDF8F0;--gold:#C8933A;--gold-light:#E8B96A;--gold-pale:#F5E6C8;--brown:#4A3728;--text-mid:#5C4435;--text-light:#9A7A65;--sage:#8BA888;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#2C1F14;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(253,248,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,147,58,.15);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);}
+.nav-logo span{color:var(--gold);font-style:italic;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-mid);font-size:.82rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+.hero-left{padding:140px 55px 80px 75px;display:flex;flex-direction:column;justify-content:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:24px;}
+.hero-tag::before{content:'';display:block;width:28px;height:1px;background:var(--gold);}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.08;color:var(--brown);margin-bottom:24px;}
+.hero-title em{font-style:italic;color:var(--gold);display:block;}
+.hero-desc{font-size:.97rem;line-height:1.82;color:var(--text-mid);max-width:420px;margin-bottom:40px;font-weight:300;}
+.hero-cta{display:flex;gap:16px;align-items:center;}
+.btn-primary{display:inline-block;background:var(--gold);color:#fff;padding:14px 30px;border-radius:50px;text-decoration:none;font-size:.86rem;font-weight:500;transition:all .3s;box-shadow:0 8px 26px rgba(200,147,58,.35);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-primary:hover{background:var(--brown);transform:translateY(-2px);}
+.btn-secondary{color:#7A5C48;text-decoration:none;font-size:.86rem;display:flex;align-items:center;gap:7px;transition:color .25s;}
+.btn-secondary:hover{color:var(--gold);}
+.hero-right{position:relative;overflow:hidden;background:linear-gradient(135deg,#F5E6C8,#E8B96A22,#C2D4C011);}
+.hero-photo-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:4px;}
+.hpc{overflow:hidden;}.hpc .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;}
+.ph1{background:linear-gradient(135deg,#F5E6C8,#E8B96A);}.ph2{background:linear-gradient(135deg,#C2D4C0,#8BA888);}
+.ph3{background:linear-gradient(135deg,#E8C4A8,#C89878);}.ph4{background:linear-gradient(135deg,#D4C2B0,#A88060);}
+.ph5{background:linear-gradient(135deg,#F0E8DC,#D4B896);}.hpc.s2{grid-row:span 2;}
+.hero-badge{position:absolute;bottom:38px;left:-18px;z-index:10;background:white;border-radius:17px;padding:15px 22px;box-shadow:0 16px 50px rgba(74,55,40,.14);animation:float 4s ease-in-out infinite;}
+.hero-badge .number{font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--gold);font-weight:700;line-height:1;}
+.hero-badge .label{font-size:.7rem;color:var(--text-light);margin-top:3px;}
+.marquee-wrap{background:var(--brown);padding:14px 0;overflow:hidden;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.mi{display:inline-flex;align-items:center;gap:16px;padding:0 24px;font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-pale);font-weight:300;}
+.mdot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+#about{padding:110px 80px;display:grid;grid-template-columns:1fr 1.2fr;gap:88px;align-items:center;}
+.about-visual{position:relative;}
+.about-main-photo{width:100%;aspect-ratio:3/4;border-radius:40% 60% 60% 40%/40% 40% 60% 60%;overflow:hidden;}
+.aph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5.5rem;background:linear-gradient(160deg,#F5E6C8,#E8B96A 50%,#C8933A);}
+.about-float{position:absolute;right:-34px;bottom:75px;background:var(--brown);color:white;padding:22px 26px;border-radius:20px;box-shadow:0 20px 50px rgba(74,55,40,.22);animation:float 5s ease-in-out infinite reverse;max-width:205px;}
+.about-float .icon{font-size:1.7rem;margin-bottom:7px;}
+.about-float p{font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.85);font-weight:300;}
+.about-accent{position:absolute;top:-16px;left:-16px;width:95px;height:95px;border-radius:50%;background:var(--gold-pale);z-index:-1;}
+.stag{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:13px;}
+.stag::before{content:'';width:24px;height:1px;background:var(--gold);}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.2vw,2.85rem);line-height:1.15;color:var(--brown);margin-bottom:20px;}
+.stitle em{font-style:italic;color:var(--gold);}
+.atext{font-size:.93rem;line-height:1.9;color:var(--text-mid);margin-bottom:14px;font-weight:300;}
+.aquote{border-left:3px solid var(--gold);padding:12px 19px;margin:24px 0;background:var(--gold-pale);border-radius:0 13px 13px 0;}
+.aquote p{font-family:'Playfair Display',serif;font-style:italic;font-size:.96rem;color:var(--brown);line-height:1.7;}
+.aservices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:26px;}
+.sitem{display:flex;align-items:flex-start;gap:8px;padding:12px;background:white;border-radius:12px;border:1px solid rgba(200,147,58,.12);transition:all .3s;}
+.sitem:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 18px rgba(200,147,58,.1);}
+.sitem p{font-size:.79rem;color:var(--text-mid);line-height:1.5;}
+#gallery{padding:75px 0 96px;background:#FFFCF7;overflow:hidden;}
+.gh{text-align:center;padding:0 80px 38px;}
+.gh h2{font-family:'Playfair Display',serif;font-size:clamp(1.85rem,3vw,2.6rem);color:var(--brown);margin:9px 0;}
+.gh p{color:var(--text-light);font-size:.88rem;max-width:460px;margin:7px auto 0;font-weight:300;line-height:1.7;}
+.gupload{margin:0 60px 30px;border:2px dashed var(--gold-light);border-radius:17px;padding:26px;text-align:center;cursor:pointer;background:white;transition:all .3s;}
+.gupload:hover,.gupload.drag{border-color:var(--gold);background:var(--gold-pale);}
+.gupload input{display:none;}.uicon{font-size:2.1rem;margin-bottom:7px;}
+.gupload h3{font-family:'Playfair Display',serif;font-size:.97rem;color:var(--brown);margin-bottom:3px;}
+.gupload p{font-size:.8rem;color:var(--text-light);}
+.uhint{margin-top:11px;display:inline-block;background:var(--gold);color:white;padding:8px 22px;border-radius:50px;font-size:.79rem;font-weight:500;}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:0 60px;}
+.pcard{border-radius:17px;overflow:hidden;position:relative;aspect-ratio:4/5;transition:transform .4s,box-shadow .4s;cursor:pointer;}
+.pcard:nth-child(3n+1){aspect-ratio:3/4;}.pcard:hover{transform:scale(1.04);box-shadow:0 16px 42px rgba(74,55,40,.2);z-index:5;}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;}
+.pph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.7rem;}
+.pp1{background:linear-gradient(145deg,#FFD89B,#F9A826);}.pp2{background:linear-gradient(145deg,#A8EDBE,#56BA87);}
+.pp3{background:linear-gradient(145deg,#FFC3A0,#E87F5B);}.pp4{background:linear-gradient(145deg,#A0C4FF,#6B9FD4);}
+.pp5{background:linear-gradient(145deg,#FFF5AA,#E8C93A);}.pp6{background:linear-gradient(145deg,#C9A0DC,#9B6DB5);}
+.pp7{background:linear-gradient(145deg,#F9D5A7,#E8A060);}.pp8{background:linear-gradient(145deg,#B8F0C8,#72C98A);}
+.pp9{background:linear-gradient(145deg,#FFB8C2,#E0607A);}.pp10{background:linear-gradient(145deg,#D4B8F0,#9B72C9);}
+.pov{position:absolute;inset:0;background:linear-gradient(to top,rgba(74,55,40,.65) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:12px;justify-content:space-between;}
+.pcard:hover .pov{opacity:1;}.povt{color:white;font-size:.77rem;font-style:italic;font-family:'Playfair Display',serif;flex:1;}
+.delbtn{background:rgba(255,255,255,.9);border:none;border-radius:50%;width:25px;height:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.65rem;color:var(--brown);flex-shrink:0;transition:all .2s;}
+.delbtn:hover{background:white;color:#c0392b;}
+#writings{padding:96px 80px;position:relative;}
+#writings::before{content:'"';position:absolute;top:55px;left:38px;font-family:'Playfair Display',serif;font-size:13rem;color:var(--gold-pale);line-height:1;pointer-events:none;z-index:0;}
+.wh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;position:relative;z-index:1;}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:1;}
+.wcard{background:white;border-radius:22px;overflow:hidden;border:1px solid rgba(200,147,58,.1);transition:all .4s;cursor:pointer;}
+.wcard:hover{border-color:var(--gold);box-shadow:0 20px 50px rgba(200,147,58,.12);transform:translateY(-5px);}
+.wci{height:175px;overflow:hidden;}.wci img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.wcard:hover .wci img,.wcard:hover .wcph{transform:scale(1.06);}
+.wcph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.9rem;transition:transform .5s;}
+.wcb{padding:20px 24px 24px;}
+.wtag{display:inline-block;padding:3px 10px;background:var(--gold-pale);color:var(--gold);border-radius:16px;font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:9px;}
+.wtitle{font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.38;color:var(--brown);margin-bottom:8px;}
+.wexc{font-size:.82rem;line-height:1.7;color:var(--text-light);font-weight:300;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.wfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--gold-pale);}
+.wauth{display:flex;align-items:center;gap:7px;}
+.wavt{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--sage));display:flex;align-items:center;justify-content:center;font-size:.72rem;}
+.waname{font-size:.74rem;color:var(--text-mid);font-weight:500;}
+.wacts{display:flex;gap:6px;align-items:center;}
+.readmore{font-size:.74rem;color:var(--gold);font-weight:500;}
+.delw{background:none;border:1px solid #ffcccc;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.62rem;color:#c0392b;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.delw:hover{background:#ffcccc;}
+.wempty{text-align:center;padding:46px 28px;color:var(--text-light);display:none;}
+.wempty p{font-family:'Playfair Display',serif;font-size:.97rem;font-style:italic;}
+#add-content{padding:76px 80px;background:linear-gradient(135deg,var(--brown) 0%,#3A2818 100%);display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:start;}
+.acl h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:white;line-height:1.2;margin-bottom:15px;}
+.acl h2 em{color:var(--gold-light);font-style:italic;}
+.acl p{color:rgba(255,255,255,.6);font-size:.88rem;line-height:1.8;font-weight:300;margin-bottom:22px;}
+.feats{list-style:none;}.feats li{color:rgba(255,255,255,.55);font-size:.84rem;margin-bottom:8px;padding-left:16px;position:relative;font-weight:300;}
+.feats li::before{content:'✓';position:absolute;left:0;color:var(--gold-light);}
+.atabs{display:flex;margin-bottom:22px;background:rgba(255,255,255,.06);border-radius:12px;padding:3px;}
+.atab{flex:1;padding:9px;text-align:center;border:none;background:none;color:rgba(255,255,255,.45);font-size:.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;border-radius:9px;transition:all .25s;}
+.atab.active{background:var(--gold);color:white;font-weight:500;}
+.apanel{display:none;}.apanel.active{display:block;}
+.acform{background:rgba(255,255,255,.06);border:1px solid rgba(200,147,58,.3);border-radius:20px;padding:28px;}
+.fg{margin-bottom:15px;}
+.fg label{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;font-weight:500;}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(200,147,58,.25);border-radius:10px;padding:11px 14px;color:white;font-size:.87rem;font-family:'DM Sans',sans-serif;transition:border-color .3s;resize:none;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.26);}
+.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--gold);}
+.fg select option{background:var(--brown);}
+.fbtn{width:100%;padding:13px;background:var(--gold);color:white;border:none;border-radius:10px;font-size:.87rem;font-weight:500;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;}
+.fbtn:hover{background:var(--gold-light);transform:translateY(-1px);}
+.pdrop{width:100%;min-height:105px;border:2px dashed rgba(200,147,58,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;transition:all .3s;padding:16px;}
+.pdrop:hover,.pdrop.drag{border-color:var(--gold-light);background:rgba(200,147,58,.07);}
+.pdrop input{display:none;}.pdrop p{color:rgba(255,255,255,.42);font-size:.79rem;text-align:center;}
+.pdrop .di{font-size:1.7rem;}
+.pprevs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.ppt{width:62px;height:62px;border-radius:8px;overflow:hidden;position:relative;}
+.ppt img{width:100%;height:100%;object-fit:cover;}
+.rmprev{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:15px;height:15px;color:white;font-size:.52rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+#testimonials{padding:96px 80px;background:#FFFCF7;}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px;}
+.tcard{background:white;border-radius:22px;padding:28px;border:1px solid rgba(200,147,58,.1);transition:all .35s;}
+.tcard:hover{border-color:var(--gold);box-shadow:0 12px 40px rgba(200,147,58,.1);transform:translateY(-4px);}
+.tqm{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold-pale);line-height:1;margin-bottom:9px;}
+.ttext{font-size:.87rem;line-height:1.85;color:var(--text-mid);font-style:italic;font-weight:300;margin-bottom:17px;}
+.tauth{display:flex;align-items:center;gap:10px;}
+.tav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;}
+.ta1{background:linear-gradient(135deg,#FFD89B,#E87F4A);}.ta2{background:linear-gradient(135deg,#C2D4C0,#56A870);}.ta3{background:linear-gradient(135deg,#D4B8F0,#9B72C9);}
+.tname{font-weight:500;color:var(--brown);font-size:.84rem;}.trole{font-size:.72rem;color:var(--text-light);}.tstars{color:var(--gold);font-size:.74rem;margin-top:2px;}
+#contact{padding:106px 80px;text-align:center;position:relative;overflow:hidden;}
+.cbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,147,58,.07) 0%,transparent 70%);}
+.ci{position:relative;z-index:1;max-width:560px;margin:0 auto;}
+.ci .stitle{font-size:clamp(1.9rem,3.8vw,3rem);margin-bottom:14px;}
+.ci p{font-size:.92rem;color:var(--text-mid);line-height:1.8;margin-bottom:36px;font-weight:300;}
+.cbtns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+.btn-outline{display:inline-block;padding:13px 30px;border:1.5px solid var(--gold);color:var(--gold);border-radius:50px;text-decoration:none;font-size:.85rem;font-weight:500;transition:all .3s;}
+.btn-outline:hover{background:var(--gold);color:white;transform:translateY(-2px);}
+footer{background:var(--brown);color:rgba(255,255,255,.58);padding:52px 80px 0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:52px;}
+.flogo{font-family:'Playfair Display',serif;font-size:1.4rem;color:white;margin-bottom:11px;}
+.flogo span{color:var(--gold-light);font-style:italic;}
+.fdesc{font-size:.82rem;line-height:1.8;font-weight:300;max-width:260px;}
+.fcol h4{color:white;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;font-weight:500;}
+.fcol ul{list-style:none;}.fcol ul li{margin-bottom:8px;}
+.fcol ul a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.81rem;font-weight:300;transition:color .25s;}
+.fcol ul a:hover{color:var(--gold-light);}
+.fbot{background:var(--brown);padding:16px 80px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;}
+.fbot p{font-size:.75rem;color:rgba(255,255,255,.3);}
+.slinks{display:flex;gap:10px;}
+.slink{width:31px;height:31px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);text-decoration:none;font-size:.76rem;transition:all .25s;}
+.slink:hover{border-color:var(--gold);color:var(--gold);}
+.mov{display:none;position:fixed;inset:0;background:rgba(44,31,20,.82);z-index:200;align-items:center;justify-content:center;padding:34px;backdrop-filter:blur(5px);}
+.mov.open{display:flex;}
+.mbox{background:#FFFCF7;border-radius:24px;max-width:640px;width:100%;max-height:84vh;overflow-y:auto;padding:44px 48px;position:relative;animation:fadeUp .32s ease;}
+.mclose{position:absolute;top:16px;right:16px;width:35px;height:35px;border-radius:50%;border:1.5px solid var(--gold-pale);background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--text-mid);transition:all .25s;}
+.mclose:hover{background:var(--gold);color:white;}
+.mtag{display:inline-block;padding:3px 10px;background:var(--gold-pale);color:var(--gold);border-radius:16px;font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:13px;}
+.mtitle{font-family:'Playfair Display',serif;font-size:1.6rem;line-height:1.27;color:var(--brown);margin-bottom:20px;}
+.mcontent{font-size:.91rem;line-height:2;color:var(--text-mid);font-weight:300;white-space:pre-line;}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:300;align-items:center;justify-content:center;}
+#lb.open{display:flex;}
+#lb img{max-width:90vw;max-height:90vh;border-radius:9px;object-fit:contain;}
+#lbc{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.13);border:none;color:white;border-radius:50%;width:40px;height:40px;font-size:1rem;cursor:pointer;}
+.toast{position:fixed;bottom:26px;right:26px;z-index:500;background:var(--brown);color:white;padding:13px 20px;border-radius:13px;font-size:.84rem;box-shadow:0 9px 32px rgba(0,0,0,.22);transform:translateY(110px);opacity:0;transition:all .36s;display:flex;align-items:center;gap:8px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--gold-light);border-radius:3px}
+@media(max-width:900px){
+  nav{padding:12px 16px}.nav-links{display:none}
+  #hero{grid-template-columns:1fr}.hero-right{height:40vh}.hero-left{padding:100px 16px 46px}
+  #about{grid-template-columns:1fr;padding:62px 16px;gap:44px}.about-float{right:0}
+  #gallery{padding:52px 0 70px}.gh{padding:0 16px 32px}.gupload{margin:0 16px 24px}.pgrid{grid-template-columns:repeat(3,1fr);padding:0 16px}
+  #writings{padding:62px 16px}.wh{flex-direction:column;gap:13px;align-items:flex-start}.wgrid{grid-template-columns:1fr}
+  #add-content{grid-template-columns:1fr;padding:44px 16px;gap:30px}
+  #testimonials{padding:62px 16px}.tgrid{grid-template-columns:1fr}
+  #contact{padding:68px 16px}
+  footer{grid-template-columns:1fr;padding:44px 16px 0;gap:30px}.fbot{padding:13px 16px;flex-direction:column;gap:9px}
+  .mbox{padding:26px 18px}#writings::before{font-size:8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Funda <span>Tamdoğan</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Hakkımda</a></li>
+    <li><a href="#gallery">Mutlu Anlar</a></li>
+    <li><a href="#writings">Yazılarım</a></li>
+    <li><a href="#add-content">İçerik Ekle</a></li>
+    <li><a href="#contact">İletişim</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Yaşam Koçu</div>
+    <h1 class="hero-title">Farkındalıkla<br><em>Güçlenen</em><br>Bir Hayat</h1>
+    <p class="hero-desc">Her insanın içinde bir yön, bir pusula ve bir güç olduğuna inanıyorum. Birlikte bu gücü keşfedelim.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/905553537882" target="_blank" class="btn-primary">Seansa Başla</a>
+      <a href="#about" class="btn-secondary">Tanış →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-grid">
+      <div class="hpc"><div class="ph ph1">😊</div></div>
+      <div class="hpc"><div class="ph ph2">🌱</div></div>
+      <div class="hpc s2"><div class="ph ph4">✨</div></div>
+      <div class="hpc"><div class="ph ph3">💫</div></div>
+      <div class="hpc"><div class="ph ph5">🌟</div></div>
+    </div>
+    <div class="hero-badge"><div class="number">100+</div><div class="label">Dönüşüm Hikayesi</div></div>
+  </div>
+</section>
+
+<div class="marquee-wrap"><div class="marquee-track">
+  <span class="mi"><span class="mdot"></span>Netlik &amp; Odak</span><span class="mi"><span class="mdot"></span>İç Güç</span>
+  <span class="mi"><span class="mdot"></span>Bilinçli Dönüşüm</span><span class="mi"><span class="mdot"></span>Sürdürülebilir Başarı</span>
+  <span class="mi"><span class="mdot"></span>Farkındalık Koçluğu</span><span class="mi"><span class="mdot"></span>Zihinsel Güç</span>
+  <span class="mi"><span class="mdot"></span>Değişim Başlar</span><span class="mi"><span class="mdot"></span>Netlik &amp; Odak</span>
+  <span class="mi"><span class="mdot"></span>İç Güç</span><span class="mi"><span class="mdot"></span>Bilinçli Dönüşüm</span>
+  <span class="mi"><span class="mdot"></span>Sürdürülebilir Başarı</span><span class="mi"><span class="mdot"></span>Farkındalık Koçluğu</span>
+  <span class="mi"><span class="mdot"></span>Zihinsel Güç</span><span class="mi"><span class="mdot"></span>Değişim Başlar</span>
+</div></div>
+
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-accent"></div>
+    <div class="about-main-photo"><div class="aph">🌸</div></div>
+    <div class="about-float"><div class="icon">🧭</div><p>Değişim baskıyla değil, farkındalıkla başlar.</p></div>
+  </div>
+  <div class="reveal">
+    <div class="stag">Hakkımda</div>
+    <h2 class="stitle">Ben <em>Funda Tamdoğan</em></h2>
+    <p class="atext">Hayatın farklı alanlarında yeniden başlamayı, yeniden öğrenmeyi ve yeniden güçlenmeyi deneyimlemiş biriyim. Bilimsel altyapım, analitik düşünme becerim ve insanı merkeze alan yaklaşımım sayesinde koçluk sürecini hem sistemli hem de derinlikli bir şekilde yürütüyorum.</p>
+    <div class="aquote"><p>Koçluk; kişinin kendi potansiyelini fark etmesi, içsel gücünü hatırlaması ve bilinçli adımlar atabilmesidir.</p></div>
+    <p class="atext">Her insanın içinde bir yön, bir pusula ve bir güç olduğuna inanıyorum. Bazen bu pusula stres, korku, erteleme ya da kararsızlık nedeniyle bulanıklaşır. İşte tam burada birlikte çalışıyoruz.</p>
+    <div class="aservices">
+      <div class="sitem"><span>🎯</span><p>Netlik ve odak geliştirme</p></div>
+      <div class="sitem"><span>🧠</span><p>Zihinsel dağınıklığı toparlama</p></div>
+      <div class="sitem"><span>🔥</span><p>İç motivasyonu inşa etmek</p></div>
+      <div class="sitem"><span>🌱</span><p>Sürdürülebilir planlar</p></div>
+      <div class="sitem"><span>💪</span><p>Kendinle güçlü bağ kurmak</p></div>
+      <div class="sitem"><span>✨</span><p>Güvenli, yargısız bir alan</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="gh reveal">
+    <div class="stag" style="justify-content:center">Mutlu Anlar</div>
+    <h2>Gülümsemenin Gücü 😊</h2>
+    <p>Neşe, bağlantı ve dönüşüm anlarından kesitler — her gülümseme bir başlangıcın habercisi.</p>
+  </div>
+  <div class="gupload reveal" id="gDrop" onclick="document.getElementById('gInput').click()">
+    <input type="file" id="gInput" accept="image/*" multiple onchange="handleGallery(this.files)">
+    <div class="uicon">📸</div>
+    <h3>Fotoğraf Yükle</h3>
+    <p>Birden fazla fotoğraf seçebilirsiniz — anında galeriye eklenir</p>
+    <span class="uhint">Fotoğraf Seç</span>
+  </div>
+  <div class="pgrid" id="pgrid">
+    <div class="pcard"><div class="pph pp1">😄</div><div class="pov"><div class="povt">"Hayat güzel!"</div></div></div>
+    <div class="pcard"><div class="pph pp2">🌸</div><div class="pov"><div class="povt">"Yeni bir başlangıç"</div></div></div>
+    <div class="pcard"><div class="pph pp3">😊</div><div class="pov"><div class="povt">"Neşeyle ilerliyorum"</div></div></div>
+    <div class="pcard"><div class="pph pp4">☀️</div><div class="pov"><div class="povt">"Işıkla dolu"</div></div></div>
+    <div class="pcard"><div class="pph pp5">🌟</div><div class="pov"><div class="povt">"Güçlüyüm!"</div></div></div>
+    <div class="pcard"><div class="pph pp6">💜</div><div class="pov"><div class="povt">"Kendimi buldum"</div></div></div>
+    <div class="pcard"><div class="pph pp7">🦋</div><div class="pov"><div class="povt">"Dönüşüm zamanı"</div></div></div>
+    <div class="pcard"><div class="pph pp8">🍃</div><div class="pov"><div class="povt">"Huzur içindeyim"</div></div></div>
+    <div class="pcard"><div class="pph pp9">🌺</div><div class="pov"><div class="povt">"Çiçek gibi açtım"</div></div></div>
+    <div class="pcard"><div class="pph pp10">✨</div><div class="pov"><div class="povt">"Her gün daha iyi"</div></div></div>
+  </div>
+</section>
+
+<section id="writings">
+  <div class="wh">
+    <div>
+      <div class="stag">Yazılarım</div>
+      <h2 class="stitle">Kalbimden <em>Kalemime</em></h2>
+    </div>
+    <a href="#add-content" class="btn-outline">+ Yeni Yazı Ekle</a>
+  </div>
+  <div class="wgrid" id="wgrid"></div>
+  <div class="wempty" id="wempty"><p>Henüz ek yazı yok. "İçerik Ekle" bölümünden ekleyebilirsin. 🌱</p></div>
+</section>
+
+<section id="add-content">
+  <div class="acl">
+    <h2>İçerik <em>Ekle</em></h2>
+    <p>Yazılarını ve fotoğraflarını paylaşmak çok kolay! Formu doldur, anında yayınla.</p>
+    <ul class="feats">
+      <li>Yazılar anında "Yazılarım" bölümüne eklenir</li>
+      <li>Fotoğraflar "Mutlu Anlar" galerisine gider</li>
+      <li>Hover yapınca çıkan × ile silebilirsin</li>
+      <li>Tüm içerik tarayıcında saklanır</li>
+    </ul>
+  </div>
+  <div>
+    <div class="atabs">
+      <button class="atab active" onclick="switchTab('w')">✍️ Yazı Ekle</button>
+      <button class="atab" onclick="switchTab('p')">📷 Fotoğraf Ekle</button>
+    </div>
+    <div class="apanel active acform" id="pw">
+      <div class="fg"><label>Başlık *</label><input type="text" id="wt" placeholder="Yazının başlığını girin…"></div>
+      <div class="fg"><label>Kategori</label>
+        <select id="wc"><option>Motivasyon</option><option>Umut</option><option>Dayanıklılık</option><option>Hedef</option><option>Farkındalık</option><option>Genel</option></select>
+      </div>
+      <div class="fg"><label>İçerik *</label><textarea id="wb" rows="7" placeholder="Düşüncelerini buraya yaz…"></textarea></div>
+      <div class="fg">
+        <label>Kapak Görseli (isteğe bağlı)</label>
+        <div class="pdrop" id="wiDrop" onclick="document.getElementById('wiInput').click()">
+          <input type="file" id="wiInput" accept="image/*" onchange="handleWritingImg(this)">
+          <div class="di">🖼️</div><p>Görsel seç veya buraya sürükle</p>
+        </div>
+        <div class="pprevs" id="wiPrev"></div>
+      </div>
+      <button class="fbtn" onclick="addWriting()">✨ Yazıyı Yayınla</button>
+    </div>
+    <div class="apanel acform" id="pp">
+      <div class="fg">
+        <label>Fotoğrafları Seç *</label>
+        <div class="pdrop" id="phDrop" onclick="document.getElementById('phInput').click()">
+          <input type="file" id="phInput" accept="image/*" multiple onchange="prevPhotos(this.files)">
+          <div class="di">📸</div><p>Birden fazla fotoğraf seçebilirsiniz</p>
+        </div>
+        <div class="pprevs" id="phPrev"></div>
+      </div>
+      <div class="fg"><label>Açıklama (isteğe bağlı)</label><input type="text" id="phCap" placeholder="Örn: Güzel bir sabah 🌸"></div>
+      <button class="fbtn" onclick="addPhotos()">📷 Galeriye Ekle</button>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div style="text-align:center">
+    <div class="stag" style="justify-content:center">Dönüşüm Hikayeleri</div>
+    <h2 class="stitle" style="text-align:center">Onların <em>Sözleri</em></h2>
+  </div>
+  <div class="tgrid">
+    <div class="tcard reveal"><div class="tqm">"</div><p class="ttext">Funda ile çalışmak hayatımda bir dönüm noktası oldu. Kendi içsel sesimi duymayı, hedeflerimi netleştirmeyi öğrendim.</p><div class="tauth"><div class="tav ta1">😊</div><div><div class="tname">Ayşe K.</div><div class="trole">Girişimci</div><div class="tstars">★★★★★</div></div></div></div>
+    <div class="tcard reveal"><div class="tqm">"</div><p class="ttext">Yıllardır taşıdığım korku ve ertelemelerden kurtulmam için bana doğru araçları verdi. Planlarımı uygulamayı öğrendim.</p><div class="tauth"><div class="tav ta2">🌱</div><div><div class="tname">Mehmet T.</div><div class="trole">Yönetici</div><div class="tstars">★★★★★</div></div></div></div>
+    <div class="tcard reveal"><div class="tqm">"</div><p class="ttext">Seanslar beni gerçekten dinledi, yargılamadı. Güvenli alanında kendimi ifade ettim ve içimdeki pusulayı yeniden buldum.</p><div class="tauth"><div class="tav ta3">💜</div><div><div class="tname">Zeynep M.</div><div class="trole">Öğretmen</div><div class="tstars">★★★★★</div></div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cbg"></div>
+  <div class="ci reveal">
+    <div class="stag" style="justify-content:center">İletişim</div>
+    <h2 class="stitle">İlk Adımı<br><em>Birlikte Atalım</em></h2>
+    <p>Eğer hayatında bir şeylerin değişmesini istiyor ama nereden başlayacağını bilemiyorsan, birlikte ilk adımı atabiliriz.</p>
+    <div class="cbtns">
+      <a href="mailto:info@fundatamdogan.com" class="btn-primary">📩 E-posta Gönder</a>
+      <a href="https://wa.me/905553537882" target="_blank" class="btn-outline">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="flogo">Funda <span>Tamdoğan</span></div>
+    <p class="fdesc">Yaşam koçu olarak, her insanın içindeki potansiyeli ortaya çıkarmak ve bilinçli bir hayat sürmelerine destek olmak için buradayım.</p>
+  </div>
+  <div class="fcol"><h4>Sayfalar</h4><ul><li><a href="#about">Hakkımda</a></li><li><a href="#gallery">Mutlu Anlar</a></li><li><a href="#writings">Yazılarım</a></li><li><a href="#contact">İletişim</a></li></ul></div>
+  <div class="fcol"><h4>Koçluk Alanları</h4><ul><li><a href="#">Hedef Belirleme</a></li><li><a href="#">Zihinsel Güç</a></li><li><a href="#">İç Motivasyon</a></li><li><a href="#">Yaşam Dengesi</a></li></ul></div>
+</footer>
+<div class="fbot">
+  <p>© 2025 Funda Tamdoğan. Tüm hakları saklıdır.</p>
+  <div class="slinks"><a href="#" class="slink">in</a><a href="#" class="slink">ig</a><a href="#" class="slink">tw</a></div>
+</div>
+
+<div class="mov" id="wmod">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <span class="mtag" id="mtag"></span>
+    <h2 class="mtitle" id="mtitle"></h2>
+    <div class="mcontent" id="mcontent"></div>
+  </div>
+</div>
+
+<div id="lb"><button id="lbc" onclick="closeLb()">✕</button><img id="lbimg" src="" alt=""></div>
+<div class="toast" id="toast"><span id="ticon">✅</span><span id="tmsg"></span></div>
+
+<script>
+const DW=[
+  {id:'d1',title:'🌅 Planın Var Ama İç Sesin Seni Sabote Mi Ediyor?',category:'Motivasyon',
+   excerpt:'Bir plan yapıyoruz. Hedef koyuyoruz. Heyecanlanıyoruz. Sonra içimizde bir ses başlıyor: "Ya başaramazsam?" Olumsuz düşünceler planının yanlış olduğunu göstermez…',
+   content:`Hepimizin başına geliyor…\n\nBir plan yapıyoruz.\nHedef koyuyoruz.\nHeyecanlanıyoruz.\n\nSonra bir anda içimizde bir ses başlıyor:\n\n"Ya başaramazsam?"\n"Daha önce de denedin…"\n"Belki de bu sana göre değil…"\n\nVe işte o an… motivasyon düşüyor.\n\nAma şunu bilmelisin:\n💡 Olumsuz düşünceler, planının yanlış olduğunu göstermez.\nSadece beyninin seni "güvende tutma" çabasıdır.\n\nZihin belirsizlikten hoşlanmaz.\nYeni bir adım = risk. Risk = alarm.\nBu yüzden o ses ortaya çıkar.\n\nPeki ne yapacağız?\n\n✨ 1️⃣ Düşünceyi fark et ama onunla özdeşleşme.\n"Başaramayacağım" yerine "Şu an korkuyorum ama devam edebilirim" de.\n\n✨ 2️⃣ Planını küçült.\nMotivasyon bekleme. Mikro adım at.\nSadece 10 dakika çalış.\n\n✨ 3️⃣ Kendine şunu sor:\n"Bu düşünce beni hedefime yaklaştırıyor mu, uzaklaştırıyor mu?"\n\nUnutma…\nMotivasyon bir sonuçtur, başlangıç değil.\nHareket ettikçe gelir.\n\n🌱 Planın varsa, korkun da olabilir.\nAma korku varken ilerlemek gerçek cesarettir. 💬✨`,
+   bg:'linear-gradient(135deg,#FFF0CC,#F5C842)',emoji:'🌅',isDefault:true},
+  {id:'d2',title:'Planınız Yolunda Gitmediğinde…',category:'Dayanıklılık',
+   excerpt:'Bir plan yaptınız. Heyecanla başladınız. Ama bir noktada işler istediğiniz gibi gitmedi. Aksilik yolun bittiği anlamına gelmez…',
+   content:`Bir plan yaptınız. Heyecanla başladınız. Hedefinizi belirlediniz. Ama bir noktada işler istediğiniz gibi gitmedi.\n\nÇoğu insan bir aksilikle karşılaştığında motivasyonunu kaybeder. Oysa aksilik, yolun bittiği anlamına gelmez.\n\nUnutmayın:\n🔹 Sorunlar sizi durdurmak için değil, geliştirmek için vardır.\n🔹 Her engel, bakış açınızı genişletme fırsatıdır.\n🔹 Sabır ve esneklik, uzun vadeli başarının temelidir.\n\nKendinize şu soruyu sorun:\n"Bu durum bana ne öğretiyor?"\n\nSavunmaya geçmek yerine öğrenmeye geçin. Vazgeçmek yerine revize edin.\n\nEn güçlü insanlar, hiç düşmeyenler değil; düştüğünde sakin kalıp yeniden ayağa kalkabilenlerdir.\n\nYola devam edin. Belki aynı planla değil… ama aynı kararlılıkla. ✨`,
+   bg:'linear-gradient(135deg,#CCE8D4,#56A870)',emoji:'📋',isDefault:true},
+  {id:'d3',title:'Umut, En Karanlık Anda Bile Yönünü Gösteren Işıktır',category:'Umut',
+   excerpt:'Hayat bazen planladığımız gibi gitmez. Emek veririz, bekleriz, sabrederiz… Tam o anda iki seçenek vardır: Vazgeçmek ya da umudu seçmek.',
+   content:`Hayat bazen planladığımız gibi gitmez.\nEmek veririz, bekleriz, sabrederiz… ama sonuç hemen görünmez. İşte tam o anda iki seçenek vardır: Vazgeçmek ya da umudu seçmek.\n\nUmut, "Her şey harika olacak" demek değildir.\nUmut, "Şu an zor olabilir ama ben yoluma devam edeceğim" diyebilmektir.\n\nUmut, koşulların mükemmel olmasını beklemez.\nO, içimizde büyür. Küçük bir inanç cümlesiyle…\nBir adım daha atma cesaretiyle…\n"Henüz olmadı" diyerek devam edebilme gücüyle…\n\nUnutma: En uzun gecelerin sabahı olur.\nEn sert kışların ardından bahar gelir.\nVe en çok zorlandığın dönemler, seni en güçlü haline hazırlar.\n\nBugün her şey net görünmeyebilir.\nAma yürümeye devam ettiğin sürece yol şekillenir.\n\nUmut, pasif bir bekleyiş değil; aktif bir kararlılıktır.\n\nVe sen düşündüğünden çok daha güçlüsün. 🌱`,
+   bg:'linear-gradient(135deg,#FFE0CC,#E87F4A)',emoji:'🌅',isDefault:true}
+];
+const BGS=['linear-gradient(135deg,#E8E0F5,#9B72C9)','linear-gradient(135deg,#F5E0E8,#C97288)','linear-gradient(135deg,#E0F0F5,#5892A8)','linear-gradient(135deg,#F0F5E0,#88A830)','linear-gradient(135deg,#F5EEE0,#C8933A)'];
+const EMOJIS=['🌸','🌿','💛','🌺','🦋','☀️','💫','⭐'];
+let UW=[],UP=[],pendPhotos=[],pendWImg=null;
+function load(){try{const w=localStorage.getItem('ft_uw');if(w)UW=JSON.parse(w);const p=localStorage.getItem('ft_up');if(p)UP=JSON.parse(p);}catch(e){}}
+function saveW(){try{localStorage.setItem('ft_uw',JSON.stringify(UW));}catch(e){}}
+function saveP(){try{localStorage.setItem('ft_up',JSON.stringify(UP));}catch(e){}}
+
+function renderW(){
+  const g=document.getElementById('wgrid'),e=document.getElementById('wempty'),all=[...DW,...UW];
+  if(!all.length){g.innerHTML='';e.style.display='block';return;}
+  e.style.display='none';
+  g.innerHTML=all.map((w,i)=>{
+    const img=w.imgUrl?`<img src="${w.imgUrl}" alt="">`:`<div class="wcph" style="background:${w.bg||BGS[i%BGS.length]}">${w.emoji||EMOJIS[i%EMOJIS.length]}</div>`;
+    const del=w.isDefault?'':`<button class="delw" onclick="event.stopPropagation();delW('${w.id}')" title="Sil">✕</button>`;
+    return`<div class="wcard" onclick="openW('${w.id}')"><div class="wci">${img}</div><div class="wcb"><span class="wtag">${w.category}</span><h3 class="wtitle">${w.title}</h3><p class="wexc">${w.excerpt}</p><div class="wfoot"><div class="wauth"><div class="wavt">🌸</div><span class="waname">Funda Tamdoğan</span></div><div class="wacts">${del}<span class="readmore">Oku →</span></div></div></div></div>`;
+  }).join('');
+}
+function openW(id){
+  const w=[...DW,...UW].find(x=>x.id===id);if(!w)return;
+  document.getElementById('mtag').textContent=w.category;
+  document.getElementById('mtitle').textContent=w.title;
+  document.getElementById('mcontent').textContent=w.content;
+  document.getElementById('wmod').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('wmod').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('wmod').addEventListener('click',e=>{if(e.target===document.getElementById('wmod'))closeModal();});
+function delW(id){if(!confirm('Bu yazıyı silmek istediğinize emin misiniz?'))return;UW=UW.filter(w=>w.id!==id);saveW();renderW();toast('🗑️','Yazı silindi.');}
+function addWriting(){
+  const t=document.getElementById('wt').value.trim(),b=document.getElementById('wb').value.trim(),c=document.getElementById('wc').value;
+  if(!t){alert('Lütfen bir başlık girin.');return;}if(!b){alert('Lütfen içerik yazın.');return;}
+  const exc=b.replace(/\n/g,' ').substring(0,160)+(b.length>160?'…':'');
+  UW.unshift({id:'w'+Date.now(),title:t,content:b,excerpt:exc,category:c,imgUrl:pendWImg||null,bg:BGS[UW.length%BGS.length],emoji:EMOJIS[UW.length%EMOJIS.length]});
+  saveW();renderW();
+  document.getElementById('wt').value='';document.getElementById('wb').value='';
+  document.getElementById('wiPrev').innerHTML='';pendWImg=null;
+  toast('✅','Yazı başarıyla yayınlandı!');
+  setTimeout(()=>document.getElementById('writings').scrollIntoView({behavior:'smooth'}),400);
+}
+function renderP(){
+  document.querySelectorAll('.pcard.upic').forEach(e=>e.remove());
+  UP.forEach(p=>{
+    const c=document.createElement('div');c.className='pcard upic';
+    c.innerHTML=`<img src="${p.url}" alt="" onclick="openLb('${p.url}')"><div class="pov"><div class="povt">${p.cap||'😊'}</div><button class="delbtn" onclick="event.stopPropagation();delP('${p.id}')" title="Sil">✕</button></div>`;
+    document.getElementById('pgrid').appendChild(c);
+  });
+}
+function delP(id){if(!confirm('Bu fotoğrafı silmek ister misiniz?'))return;UP=UP.filter(p=>p.id!==id);saveP();document.querySelectorAll('.pcard.upic').forEach(e=>e.remove());renderP();toast('🗑️','Fotoğraf silindi.');}
+function handleGallery(files){
+  Array.from(files).forEach(f=>{const r=new FileReader();r.onload=e=>{UP.push({id:'p'+Date.now()+Math.random(),url:e.target.result,cap:'😊'});saveP();document.querySelectorAll('.pcard.upic').forEach(x=>x.remove());renderP();toast('📸','Fotoğraf galeriye eklendi!');};r.readAsDataURL(f);});
+}
+function prevPhotos(files){
+  const c=document.getElementById('phPrev');c.innerHTML='';pendPhotos=Array.from(files);
+  pendPhotos.forEach((f,i)=>{const r=new FileReader();r.onload=e=>{const d=document.createElement('div');d.className='ppt';d.innerHTML=`<img src="${e.target.result}"><button class="rmprev" onclick="pendPhotos.splice(${i},1);this.parentNode.remove()">✕</button>`;c.appendChild(d);};r.readAsDataURL(f);});
+}
+function addPhotos(){
+  if(!pendPhotos.length){alert('Lütfen en az bir fotoğraf seçin.');return;}
+  const cap=document.getElementById('phCap').value||'😊';let done=0;
+  pendPhotos.forEach(f=>{const r=new FileReader();r.onload=e=>{UP.push({id:'p'+Date.now()+Math.random(),url:e.target.result,cap});done++;if(done===pendPhotos.length){saveP();document.querySelectorAll('.pcard.upic').forEach(x=>x.remove());renderP();document.getElementById('phPrev').innerHTML='';document.getElementById('phCap').value='';pendPhotos=[];toast('📸',`${done} fotoğraf galeriye eklendi!`);setTimeout(()=>document.getElementById('gallery').scrollIntoView({behavior:'smooth'}),400);}};r.readAsDataURL(f);});
+}
+function handleWritingImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{pendWImg=e.target.result;const p=document.getElementById('wiPrev');p.innerHTML='';const d=document.createElement('div');d.className='ppt';d.innerHTML=`<img src="${e.target.result}"><button class="rmprev" onclick="pendWImg=null;document.getElementById('wiPrev').innerHTML='';document.getElementById('wiInput').value=''">✕</button>`;p.appendChild(d);};r.readAsDataURL(f);}
+function switchTab(t){document.querySelectorAll('.atab').forEach((b,i)=>b.classList.toggle('active',(i===0&&t==='w')||(i===1&&t==='p')));document.getElementById('pw').classList.toggle('active',t==='w');document.getElementById('pp').classList.toggle('active',t==='p');}
+function openLb(src){document.getElementById('lbimg').src=src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb();});
+function toast(icon,msg){document.getElementById('ticon').textContent=icon;document.getElementById('tmsg').textContent=msg;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+['gDrop','phDrop','wiDrop'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag');});el.addEventListener('dragleave',()=>el.classList.remove('drag'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drag');if(id==='gDrop')handleGallery(e.dataTransfer.files);else if(id==='phDrop')prevPhotos(e.dataTransfer.files);else if(id==='wiDrop')handleWritingImg({files:e.dataTransfer.files});});});
+const ro=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=window.scrollY>38?'0 4px 22px rgba(74,55,40,.07)':'none';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLb();}});
+load();renderW();renderP();
+</script>
+</body>
+</html>
